@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Toán Lớp 6 Thông Minh</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Thanh tiêu đề trên cùng -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">Lớp 6</div>
+        <div>
+          <h1>Ôn Toán Lớp 6 Thông Minh</h1>
+          <p class="brand-sub">Phương pháp giải nhanh, chẩn đoán lỗi sai và luyện đề theo giờ</p>
+        </div>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat-pill" title="Điểm thưởng tích lũy khi làm đúng">
+          <span class="stat-icon">⭐</span>
+          <span id="stat-xp">0</span> Điểm thưởng
+        </div>
+        <div class="stat-pill" title="Chuỗi bài trả lời đúng liên tiếp">
+          <span class="stat-icon">🔥</span>
+          <span id="stat-streak">0</span> bài liên tiếp
+        </div>
+        <div class="stat-pill" title="Số bài đã làm đúng">
+          <span class="stat-icon">✅</span>
+          <span id="stat-correct">0</span>/<span id="stat-total">0</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="grade-bar" id="grade-bar" aria-label="Chọn khối lớp"></div>
+
+    <nav class="main-nav" aria-label="Điều hướng chính">
+      <button class="nav-btn active" data-view="dashboard">🏠 Tổng quan &amp; Lộ trình</button>
+      <button class="nav-btn" data-view="practice">✏️ Luyện tập theo bộ bài</button>
+      <button class="nav-btn" data-view="exam">⏱️ Thi thử bấm giờ</button>
+      <button class="nav-btn" data-view="mistakes">
+        📒 Sổ tay lỗi sai <span class="badge-count" id="mistake-count">0</span>
+      </button>
+    </nav>
+
+    <main class="main-content">
+      <!-- MÀN HÌNH 1: TỔNG QUAN -->
+      <section id="view-dashboard" class="view active">
+        <div class="hero-card">
+          <div class="hero-text">
+            <span class="tag-priority">Chương trình Toán Lớp 6 • Học kỳ 1 và Học kỳ 2</span>
+            <h2>Chào bạn! Hôm nay mình cùng chinh phục chuyên đề nào nhé?</h2>
+            <p>
+              Hệ thống gồm đầy đủ <strong>9 chuyên đề Toán Lớp 6</strong>, mỗi bài đều có <strong>phương pháp tính thông minh</strong>, <strong>ô trống để gõ các bước giải</strong> và tự động chỉ rõ <strong>nguyên nhân khi làm sai</strong>.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" id="btn-quick-practice">🚀 Luyện ngay phần ưu tiên nhất</button>
+              <button class="btn btn-secondary" id="btn-quick-exam">⏱️ Làm đề 15 phút (10 bài)</button>
+            </div>
+          </div>
+          <div class="hero-summary">
+            <h3>Mục tiêu rèn luyện</h3>
+            <div class="score-compare">
+              <div class="score-box current">
+                <span>Bước 1</span>
+                <strong>Nắm chắc gốc</strong>
+              </div>
+              <div class="score-arrow">→</div>
+              <div class="score-box target">
+                <span>Bước 2</span>
+                <strong>Chinh phục điểm cao</strong>
+              </div>
+            </div>
+            <p class="tip-small">Mỗi ngày chỉ cần làm 1 đến 2 bộ bài (mỗi bộ 5 bài) và chữa kỹ bài sai ở Sổ tay nhé.</p>
+          </div>
+        </div>
+
+        <h3 class="section-title">9 Chuyên đề Toán Lớp 6 (Bám sát chương trình và nhận xét thầy cô)</h3>
+        <div id="topic-grid" class="topic-grid"></div>
+      </section>
+
+      <!-- MÀN HÌNH 2: LUYỆN TẬP -->
+      <section id="view-practice" class="view">
+        <div class="practice-toolbar">
+          <div class="toolbar-left">
+            <label for="practice-topic-select">Chuyên đề:</label>
+            <select id="practice-topic-select"></select>
+          </div>
+          <div class="toolbar-right">
+            <label for="practice-difficulty">Mức độ:</label>
+            <select id="practice-difficulty">
+              <option value="all">Tổng hợp (Khuyên dùng)</option>
+              <option value="basic">Cơ bản (Nắm chắc gốc)</option>
+              <option value="advanced">Vận dụng (Nâng cao)</option>
+            </select>
+            <button class="btn btn-outline" id="btn-new-set">🔄 Tạo bộ 5 bài mới</button>
+          </div>
+        </div>
+
+        <div id="topic-smart-method" class="smart-method-card">
+          <!-- Hiển thị tự động -->
+        </div>
+
+        <div id="practice-list" class="practice-list">
+          <!-- Hiển thị danh sách Bài 1, Bài 2, Bài 3, Bài 4, Bài 5 -->
+        </div>
+
+        <div class="practice-bottom-actions">
+          <button class="btn btn-primary" id="btn-check-all">✅ Kiểm tra tất cả 5 bài</button>
+          <button class="btn btn-outline" id="btn-new-set-bottom">🔄 Tạo bộ 5 bài mới</button>
+        </div>
+      </section>
+
+      <!-- MÀN HÌNH 3: THI THỬ BẤM GIỜ -->
+      <section id="view-exam" class="view">
+        <div id="exam-setup" class="exam-setup-card">
+          <h2>⏱️ Phòng Thi Thử Bấm Giờ</h2>
+          <p>Rèn kỹ năng phân bổ thời gian làm bài hợp lý như thầy cô đã nhắc nhở.</p>
+          <div class="exam-options">
+            <div class="exam-option-card" data-minutes="15" data-count="10">
+              <div class="exam-badge">Khởi động</div>
+              <h3>Đề 15 Phút</h3>
+              <p>10 bài tập tổng hợp các chuyên đề Toán Lớp 6</p>
+              <span class="exam-pace">Khoảng 1,5 phút mỗi bài</span>
+              <button class="btn btn-primary start-exam-btn">Bắt đầu thi</button>
+            </div>
+            <div class="exam-option-card" data-minutes="30" data-count="15">
+              <div class="exam-badge pro">Chuẩn khảo sát</div>
+              <h3>Đề 30 Phút</h3>
+              <p>15 bài tập tổng hợp có cả toán lời văn, hình học và chứng minh</p>
+              <span class="exam-pace">Khoảng 2 phút mỗi bài</span>
+              <button class="btn btn-primary start-exam-btn">Bắt đầu thi</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="exam-active" class="hidden">
+          <div class="exam-header-bar">
+            <div class="exam-progress-info">
+              Bài <strong id="exam-q-index">1</strong> / <strong id="exam-q-total">10</strong>
+              <div class="progress-track">
+                <div class="progress-fill" id="exam-progress-fill"></div>
+              </div>
+            </div>
+            <div class="timer-box" id="exam-timer">15:00</div>
+            <button class="btn btn-danger-outline" id="btn-finish-exam">Nộp bài sớm</button>
+          </div>
+
+          <div class="exam-nav-dots" id="exam-nav-dots"></div>
+          <div id="exam-question-container" class="question-card"></div>
+
+          <div class="exam-footer-controls">
+            <button class="btn btn-outline" id="btn-exam-prev">← Bài trước</button>
+            <button class="btn btn-primary" id="btn-exam-next">Bài tiếp theo →</button>
+          </div>
+        </div>
+
+        <div id="exam-result" class="hidden">
+          <!-- Hiển thị kết quả tự động -->
+        </div>
+      </section>
+
+      <!-- MÀN HÌNH 4: SỔ TAY LỖI SAI -->
+      <section id="view-mistakes" class="view">
+        <div class="mistakes-header">
+          <div>
+            <h2>📒 Sổ Tay Lỗi Sai (Chữa bài để tiến bộ)</h2>
+            <p>Các bài làm sai sẽ tự động lưu vào đây. Con hãy bấm "Làm lại bài này" để hiểu sâu và xóa khỏi sổ nhé.</p>
+          </div>
+          <button class="btn btn-outline" id="btn-clear-mistakes">🗑️ Xóa toàn bộ</button>
+        </div>
+        <div id="mistakes-list" class="mistakes-list"></div>
+      </section>
+    </main>
+
+    <footer class="backup-bar">
+      <span class="backup-label">Chạy không cần mạng trên mọi máy tính • Chuyển tiến độ học tập giữa các máy:</span>
+      <div class="backup-actions">
+        <button type="button" class="btn btn-outline btn-sm" id="btn-export-data">💾 Sao lưu</button>
+        <button type="button" class="btn btn-outline btn-sm" id="btn-import-data">📂 Nạp dữ liệu</button>
+        <input type="file" id="import-file-input" accept=".json" class="hidden" />
+      </div>
+    </footer>
+  </div>
+
+  <script src="generators.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
